@@ -24,24 +24,22 @@ class _ProductListScreenState extends State<ProductListScreen> {
   }
 
   Future<void> _loadProducts() async {
-    
-  final result = await _productRepo.getProducts();
+    await _productRepo.insertInitialProducts();
+    final result = await _productRepo.getProducts();
 
-  if (!mounted) return;
+    if (!mounted) return;
 
-  setState(() {
-    products = result;
-  });
+    setState(() {
+      products = result;
+    });
   }
 
   Future<void> _addToCart(int id) async {
-    final messenger = ScaffoldMessenger.of(context);
-
     await _cartRepo.addToCart(id);
 
     if (!mounted) return;
 
-    messenger.showSnackBar(
+    ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
         content: Text("Producto agregado al carrito"),
       ),
@@ -51,9 +49,7 @@ class _ProductListScreenState extends State<ProductListScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Productos"),
-      ),
+      appBar: AppBar(title: const Text("Productos")),
       body: ListView.builder(
         itemCount: products.length,
         itemBuilder: (context, index) {

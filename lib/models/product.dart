@@ -1,10 +1,15 @@
 class Product {
-  int? id;
+  final int? id;
   final String name;
   final double price;
   final String image;
 
-  Product({this.id, required this.name, required this.price, required this.image});
+  Product({
+    this.id,
+    required this.name,
+    required this.price,
+    required this.image,
+  });
 
   Map<String, dynamic> toMap() {
     return {
